@@ -6,7 +6,7 @@
 			"type": "LinkedServiceReference"
 		},
 		"parameters": {
-			"schemname": {
+			"schemaname": {
 				"type": "string"
 			},
 			"tablename": {
@@ -18,7 +18,7 @@
 		"schema": [],
 		"typeProperties": {
 			"schema": {
-				"value": "@dataset().schemname",
+				"value": "@dataset().schemaname",
 				"type": "Expression"
 			},
 			"table": {
