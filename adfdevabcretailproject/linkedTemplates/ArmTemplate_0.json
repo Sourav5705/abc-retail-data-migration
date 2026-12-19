@@ -330,6 +330,76 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/PL_Child_Pipeline_Stored_Procedure')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "SP-UPDT_WTRMRK",
+						"type": "SqlServerStoredProcedure",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"storedProcedureName": "[[dbo].[UpdateWatermark]",
+							"storedProcedureParameters": {
+								"TableName": {
+									"value": {
+										"value": "@pipeline().parameters.TableName",
+										"type": "Expression"
+									},
+									"type": "String"
+								},
+								"TableSchema": {
+									"value": {
+										"value": "@pipeline().parameters.TableSchema",
+										"type": "Expression"
+									},
+									"type": "String"
+								},
+								"WatermarkColumn": {
+									"value": {
+										"value": "@pipeline().parameters.WatermarkColumn",
+										"type": "Expression"
+									},
+									"type": "String"
+								}
+							}
+						},
+						"linkedServiceName": {
+							"referenceName": "LS_SSMS_abcretail",
+							"type": "LinkedServiceReference"
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"TableSchema": {
+						"type": "string"
+					},
+					"TableName": {
+						"type": "string"
+					},
+					"WatermarkColumn": {
+						"type": "string"
+					}
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/LS_SSMS_abcretail')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/PL_Child_Pipeline')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
@@ -387,6 +457,17 @@
 								"value": "@or(equals(pipeline().parameters.LastLoadValue, null), greater(int(activity('LK_UP_MAX_VALUE').output.firstRow.MaxValue), int(pipeline().parameters.LastLoadValue)))",
 								"type": "Expression"
 							},
+							"ifFalseActivities": [
+								{
+									"name": "Wait1",
+									"type": "Wait",
+									"dependsOn": [],
+									"userProperties": [],
+									"typeProperties": {
+										"waitTimeInSeconds": 5
+									}
+								}
+							],
 							"ifTrueActivities": [
 								{
 									"name": "COPYSQL_FULL_INCTLOAD_TABLES",
@@ -456,8 +537,8 @@
 									]
 								},
 								{
-									"name": "EXEC_UPDATE_WATERMARK",
-									"type": "SqlServerStoredProcedure",
+									"name": "EXECUTE_UPDATE_WATERMARK",
+									"type": "ExecutePipeline",
 									"dependsOn": [
 										{
 											"activity": "COPYSQL_FULL_INCTLOAD_TABLES",
@@ -467,42 +548,29 @@
 										}
 									],
 									"policy": {
-										"timeout": "0.12:00:00",
-										"retry": 0,
-										"retryIntervalInSeconds": 30,
-										"secureOutput": false,
 										"secureInput": false
 									},
 									"userProperties": [],
 									"typeProperties": {
-										"storedProcedureName": "[[dbo].[UpdateWatermark]",
-										"storedProcedureParameters": {
-											"TableName": {
-												"value": {
-													"value": "@pipeline().parameters.TableName",
-													"type": "Expression"
-												},
-												"type": "String"
-											},
+										"pipeline": {
+											"referenceName": "PL_Child_Pipeline_Stored_Procedure",
+											"type": "PipelineReference"
+										},
+										"waitOnCompletion": true,
+										"parameters": {
 											"TableSchema": {
-												"value": {
-													"value": "@pipeline().parameters.TableSchema",
-													"type": "Expression"
-												},
-												"type": "String"
+												"value": "@pipeline().parameters.TableSchema",
+												"type": "Expression"
+											},
+											"TableName": {
+												"value": "@pipeline().parameters.TableName",
+												"type": "Expression"
 											},
 											"WatermarkColumn": {
-												"value": {
-													"value": "@pipeline().parameters.WatermarkColumn",
-													"type": "Expression"
-												},
-												"type": "String"
+												"value": "@pipeline().parameters.WatermarkColumn",
+												"type": "Expression"
 											}
 										}
-									},
-									"linkedServiceName": {
-										"referenceName": "LS_SSMS_abcretail",
-										"type": "LinkedServiceReference"
 									}
 								}
 							]
@@ -532,7 +600,7 @@
 				"[concat(variables('factoryId'), '/datasets/DS_LKUP_MAX_VALUE')]",
 				"[concat(variables('factoryId'), '/datasets/DS_SSMS_INCT_LOAD')]",
 				"[concat(variables('factoryId'), '/datasets/DS_SQLTable_Parquet')]",
-				"[concat(variables('factoryId'), '/linkedServices/LS_SSMS_abcretail')]"
+				"[concat(variables('factoryId'), '/pipelines/PL_Child_Pipeline_Stored_Procedure')]"
 			]
 		},
 		{
