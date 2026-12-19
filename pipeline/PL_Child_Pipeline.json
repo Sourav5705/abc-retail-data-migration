@@ -54,6 +54,17 @@
 						"value": "@or(equals(pipeline().parameters.LastLoadValue, null), greater(int(activity('LK_UP_MAX_VALUE').output.firstRow.MaxValue), int(pipeline().parameters.LastLoadValue)))",
 						"type": "Expression"
 					},
+					"ifFalseActivities": [
+						{
+							"name": "Wait1",
+							"type": "Wait",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"waitTimeInSeconds": 5
+							}
+						}
+					],
 					"ifTrueActivities": [
 						{
 							"name": "COPYSQL_FULL_INCTLOAD_TABLES",
