@@ -123,8 +123,8 @@
 							]
 						},
 						{
-							"name": "EXEC_UPDATE_WATERMARK",
-							"type": "SqlServerStoredProcedure",
+							"name": "EXECUTE_UPDATE_WATERMARK",
+							"type": "ExecutePipeline",
 							"dependsOn": [
 								{
 									"activity": "COPYSQL_FULL_INCTLOAD_TABLES",
@@ -134,42 +134,29 @@
 								}
 							],
 							"policy": {
-								"timeout": "0.12:00:00",
-								"retry": 0,
-								"retryIntervalInSeconds": 30,
-								"secureOutput": false,
 								"secureInput": false
 							},
 							"userProperties": [],
 							"typeProperties": {
-								"storedProcedureName": "[dbo].[UpdateWatermark]",
-								"storedProcedureParameters": {
-									"TableName": {
-										"value": {
-											"value": "@pipeline().parameters.TableName",
-											"type": "Expression"
-										},
-										"type": "String"
-									},
+								"pipeline": {
+									"referenceName": "PL_Child_Pipeline_Stored_Procedure",
+									"type": "PipelineReference"
+								},
+								"waitOnCompletion": true,
+								"parameters": {
 									"TableSchema": {
-										"value": {
-											"value": "@pipeline().parameters.TableSchema",
-											"type": "Expression"
-										},
-										"type": "String"
+										"value": "@pipeline().parameters.TableSchema",
+										"type": "Expression"
+									},
+									"TableName": {
+										"value": "@pipeline().parameters.TableName",
+										"type": "Expression"
 									},
 									"WatermarkColumn": {
-										"value": {
-											"value": "@pipeline().parameters.WatermarkColumn",
-											"type": "Expression"
-										},
-										"type": "String"
+										"value": "@pipeline().parameters.WatermarkColumn",
+										"type": "Expression"
 									}
 								}
-							},
-							"linkedServiceName": {
-								"referenceName": "LS_SSMS_abcretail",
-								"type": "LinkedServiceReference"
 							}
 						}
 					]
