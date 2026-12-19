@@ -8,13 +8,16 @@
 		"LS_ADLS_abcretail_accountKey": {
 			"value": ""
 		},
-		"LS_SSMS_abcretail_password": {
-			"value": ""
-		},
 		"LS_SQLTable_Parquet_accountKey": {
 			"value": ""
 		},
+		"LS_SSMS_abcretail_password": {
+			"value": ""
+		},
 		"LS_ADLS_abcretail_properties_typeProperties_url": {
+			"value": "https://adlsdevabcretailproject.dfs.core.windows.net/"
+		},
+		"LS_SQLTable_Parquet_properties_typeProperties_url": {
 			"value": "https://adlsdevabcretailproject.dfs.core.windows.net/"
 		},
 		"LS_SSMS_abcretail_properties_typeProperties_server": {
@@ -25,9 +28,6 @@
 		},
 		"LS_SSMS_abcretail_properties_typeProperties_userName": {
 			"value": "adf_user"
-		},
-		"LS_SQLTable_Parquet_properties_typeProperties_url": {
-			"value": "https://adlsdevabcretailproject.dfs.core.windows.net/"
 		}
 	}
 }

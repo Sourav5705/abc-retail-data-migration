@@ -11,15 +11,19 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'LS_ADLS_abcretail'"
 		},
-		"LS_SSMS_abcretail_password": {
-			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'LS_SSMS_abcretail'"
-		},
 		"LS_SQLTable_Parquet_accountKey": {
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'LS_SQLTable_Parquet'"
 		},
+		"LS_SSMS_abcretail_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_SSMS_abcretail'"
+		},
 		"LS_ADLS_abcretail_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevabcretailproject.dfs.core.windows.net/"
+		},
+		"LS_SQLTable_Parquet_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://adlsdevabcretailproject.dfs.core.windows.net/"
 		},
@@ -34,10 +38,6 @@
 		"LS_SSMS_abcretail_properties_typeProperties_userName": {
 			"type": "string",
 			"defaultValue": "adf_user"
-		},
-		"LS_SQLTable_Parquet_properties_typeProperties_url": {
-			"type": "string",
-			"defaultValue": "https://adlsdevabcretailproject.dfs.core.windows.net/"
 		},
 		"containerUri": {
 			"type": "string",
