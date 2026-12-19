@@ -1,0 +1,6 @@
+{
+	"name": "ABCretailSHintegrationRuntime1",
+	"properties": {
+		"type": "SelfHosted"
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"name": "adfdevabcretailproject",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "1cf88fa0-441d-465e-b618-b6bffa28153b",
+		"tenantId": "1e379afe-f034-4a0f-bd81-238b8a4d5dbe"
+	}
+}
